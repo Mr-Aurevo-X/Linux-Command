@@ -5,7 +5,7 @@
 
 Commander optionnel (Tauri) de la plateforme Linux Mr-Aurevo-X : grille des hubs GTK, versions sur les tuiles, lancement local. **Les hubs sont autonomes** — le launcher n’est pas obligatoire.
 
-**0.2.6** — [releases](https://github.com/Mr-Aurevo-X/Linux-Command/releases) · PolyForm Noncommercial 1.0.0 · Linux uniquement
+**0.2.7** — [releases](https://github.com/Mr-Aurevo-X/Linux-Command/releases) · PolyForm Noncommercial 1.0.0 · Linux uniquement
 
 ---
 
@@ -18,10 +18,10 @@ Prérequis : [Flatpak](https://flatpak.org/setup/) + runtime GNOME 49 (installé
 ```bash
 rm -f org.mraurevox.LinuxCommand.flatpak
 wget --no-continue -O org.mraurevox.LinuxCommand.flatpak \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.6/org.mraurevox.LinuxCommand.flatpak
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/org.mraurevox.LinuxCommand.flatpak
 flatpak install --user -y --reinstall ./org.mraurevox.LinuxCommand.flatpak
 wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.6/INSTALLER-RACCOURCI-FLATPAK.sh
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/INSTALLER-RACCOURCI-FLATPAK.sh
 bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 flatpak run org.mraurevox.LinuxCommand
 ```
@@ -65,10 +65,10 @@ Optional Tauri commander for the Mr-Aurevo-X Linux platform: hub grid, per-tile 
 ```bash
 rm -f org.mraurevox.LinuxCommand.flatpak
 wget --no-continue -O org.mraurevox.LinuxCommand.flatpak \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.6/org.mraurevox.LinuxCommand.flatpak
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/org.mraurevox.LinuxCommand.flatpak
 flatpak install --user -y --reinstall ./org.mraurevox.LinuxCommand.flatpak
 wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.6/INSTALLER-RACCOURCI-FLATPAK.sh
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/INSTALLER-RACCOURCI-FLATPAK.sh
 bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 flatpak run org.mraurevox.LinuxCommand
 ```
@@ -102,6 +102,11 @@ Network: one GitHub Latest call at startup if the toggle is on; Install opens th
 Texts: [LEGAL.md](LEGAL.md) · `ui/legal/` · [LICENSE](LICENSE).
 
 ---
+
+## v0.2.7
+
+- Soutien optionnel : Discord + adresses crypto copiables (onglet Soutien / footer) ; PayPal et Revolut retirés
+- Catalogue synchronisé avec les tags Flatpak publics des hubs
 
 ## v0.2.6
 
