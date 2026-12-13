@@ -1,161 +1,98 @@
 # Linux Command
 
-> **WIP** — encore en développement.  
-> **WIP** — still in development.
+> **Work in progress.** Linux Command works, but expect rough edges. Please report problems in the [issues](https://github.com/Mr-Aurevo-X/Linux-Command/issues).
 
-Commander optionnel (Tauri) de la plateforme Linux Mr-Aurevo-X : grille des hubs GTK, versions sur les tuiles, lancement local. **Les hubs sont autonomes** — le launcher n’est pas obligatoire.
+An optional launcher for the Mr-Aurevo-X Linux hubs: one window with every hub, whether it is installed, its real version, and one click to start it.
 
-**0.2.7** — [releases](https://github.com/Mr-Aurevo-X/Linux-Command/releases) · PolyForm Noncommercial 1.0.0 · Linux uniquement
+[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Linux-Command?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
+![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20(Flatpak)-informational?style=flat-square)
 
----
+Current release: **0.2.7**. The hubs are standalone apps: you do not need Linux Command to use them.
 
-## Français
+## Features
 
-### Installer (Flatpak)
+- **Hub grid**: System, Network, Security, Utilities and Dev, with a short description of each.
+- **Installed or not**: each tile shows whether the hub is installed and its **real version** (from Flatpak, or from the `VERSION` file of a local install).
+- **One click to start**: an installed hub starts as a Flatpak app, or through its launcher in `~/.local/bin/hub-*`.
+- **Not installed**: the tile shows the hub's GitHub repository, to copy or open in your browser. Linux Command never downloads or installs anything for you.
+- **Optional version check**: off by default. Turn it on in **About** to be told when a newer Linux Command release exists; it never updates silently.
+- French and English interface, chosen in the app.
+- No account, no telemetry, no web portal.
 
-Prérequis : [Flatpak](https://flatpak.org/setup/) + runtime GNOME 49 (installé automatiquement depuis Flathub au premier `flatpak install`).
+## Install (Flatpak)
 
-```bash
-rm -f org.mraurevox.LinuxCommand.flatpak
-wget --no-continue -O org.mraurevox.LinuxCommand.flatpak \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/org.mraurevox.LinuxCommand.flatpak
-flatpak install --user -y --reinstall ./org.mraurevox.LinuxCommand.flatpak
-wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/INSTALLER-RACCOURCI-FLATPAK.sh
-bash ./INSTALLER-RACCOURCI-FLATPAK.sh
-flatpak run org.mraurevox.LinuxCommand
-```
-
-### Fonctions
-
-- Grille **Système · Réseau · Sécurité · Utilitaires · Dev**
-- Badge installé / non installé + **version réelle** de chaque hub (Flatpak ou `VERSION` local)
-- Clic : lance le hub (Flatpak ou lanceur `~/.local/bin/hub-*`)
-- Non installé : **URL du dépôt GitHub** (copier ou ouvrir) — pas de `flatpak install` distant
-- Vérif. GitHub Latest optionnelle (**désactivée par défaut**, à activer dans À propos)
-- Pas de mise à jour automatique silencieuse, pas de télémétrie, pas de compte
-
-### Dev local
-
-```bash
-bash LANCER.sh
-```
-
-Copie App WIP (hubs + commander) :
-
-```bash
-bash "../linux-platform/scripts/install-local-wip.sh" --with-commander
-```
-
-### Confidentialité
-
-Local-first. Données : `~/.config/Mr-Aurevo-X/` et `~/.local/share/linux-command/`.  
-Réseau : aucun appel au démarrage par défaut ; 1 appel GitHub Latest au démarrage seulement si vous activez la vérif. ; Installer ouvre le dépôt du hub ; dons / release sur clic. Droit belge · RGPD.
-
-Textes : [LEGAL.md](LEGAL.md) · `ui/legal/` · [LICENSE](LICENSE).
-
----
-
-## English
-
-Optional Tauri commander for the Mr-Aurevo-X Linux platform: hub grid, per-tile versions, local launch. **Hubs are standalone** — you do not need the launcher.
-
-### Install (Flatpak)
+Linux Command is released as a Flatpak bundle only. You need [Flatpak](https://flatpak.org/setup/); the GNOME runtime is installed from Flathub on first install.
 
 ```bash
 rm -f org.mraurevox.LinuxCommand.flatpak
 wget --no-continue -O org.mraurevox.LinuxCommand.flatpak \
   https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/org.mraurevox.LinuxCommand.flatpak
 flatpak install --user -y --reinstall ./org.mraurevox.LinuxCommand.flatpak
-wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/INSTALLER-RACCOURCI-FLATPAK.sh
-bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 flatpak run org.mraurevox.LinuxCommand
 ```
 
-### Features
-
-- Grid: **System · Network · Security · Utilities · Dev**
-- Installed / not-installed badge + **real version** per hub (Flatpak or local `VERSION`)
-- Click launches the hub (Flatpak or `~/.local/bin/hub-*`)
-- Not installed: **GitHub repo URL** (copy or open) — no remote `flatpak install`
-- Optional GitHub Latest check (**off by default**, enable it in About)
-- No silent auto-update, no telemetry, no account
-
-### Local dev
+Check the download against the SHA-256 that GitHub shows next to each asset on the [release page](https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest):
 
 ```bash
-bash LANCER.sh
+sha256sum org.mraurevox.LinuxCommand.flatpak
 ```
 
-WIP copy (hubs + commander), from this repo’s sibling:
+If the app does not appear in your menu, the release also ships `INSTALLER-RACCOURCI-FLATPAK.sh`, which adds the menu entry:
 
 ```bash
-bash "../linux-platform/scripts/install-local-wip.sh" --with-commander
+wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/INSTALLER-RACCOURCI-FLATPAK.sh
+bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 ```
 
-### Privacy
+Uninstall: `flatpak uninstall --user org.mraurevox.LinuxCommand`.
 
-Local-first. Data: `~/.config/Mr-Aurevo-X/` and `~/.local/share/linux-command/`.  
-Network: no call at startup by default; one GitHub Latest call at startup only if you enable the check; Install opens the hub repo; donate / release on click. Belgian law · GDPR.
+To see and start the hubs, the Flatpak talks to the host's Flatpak service (`flatpak-spawn --host`). This lets it run commands on your machine, so the sandbox does not isolate it from your system.
 
-Texts: [LEGAL.md](LEGAL.md) · `ui/legal/` · [LICENSE](LICENSE).
+## Privacy
 
----
+- No telemetry, no account, no analytics.
+- With the default settings, Linux Command makes **no network request**. If you turn on the version check in **About**, it reads the latest release from `api.github.com` at startup. Links (GitHub, Discord) open in your browser only when you click them.
+- Everything stays on this machine: your language and update-check choice in `~/.config/Mr-Aurevo-X/user-settings.json` (shared with other Mr-Aurevo-X apps), an optional catalog override in `~/.local/share/linux-command/`, and the Flatpak's own data in `~/.var/app/org.mraurevox.LinuxCommand/`. **About** lists these paths.
 
-## v0.2.7
+Details: [PRIVACY.md](PRIVACY.md).
 
-- Soutien optionnel : Discord + adresses crypto copiables (onglet Soutien / footer) ; PayPal et Revolut retirés
-- Catalogue synchronisé avec les tags Flatpak publics des hubs
+## Build from source
 
-## v0.2.6
+You need stable Rust, WebKitGTK 4.1 and GTK 3 development files (Arch/CachyOS: `sudo pacman -S --needed rust webkit2gtk-4.1 gtk3 libsoup openssl pkgconf`); Python with pytest runs the text and packaging checks.
 
-- Bump pour tester le bandeau de mise à jour (0.2.5 → 0.2.6)
+```bash
+make test        # cargo test --workspace + pytest
+bash LANCER.sh   # builds if needed and starts the app (local development)
+```
 
-## v0.2.5
+Flatpak bundle (needs `flatpak` and `flatpak-builder`; installs the GNOME 51 runtime and SDK from Flathub):
 
-- Détection des hubs Flatpak depuis le sandbox (`flatpak-spawn --host`)
-- Install : `rm` + `wget --no-continue` (évite de réinstaller un vieux `.flatpak` local)
+```bash
+make flatpak     # -> dist/org.mraurevox.LinuxCommand-<version>.flatpak
+```
 
-## v0.2.4
+## Support the project
 
-- Bandeau « nouvelle version » : le JS lisait `html_url`, l’IPC envoie `htmlUrl`
+If Linux Command saves you time, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
 
-## v0.2.3
+## Security
 
-- Dialogue Install : URL du dépôt GitHub uniquement (plus de `flatpak install` distant)
-- Bandeau « Install locale / hubs locaux » retiré de la grille
-- Clé i18n `confirmCancel` manquante
+Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
-## v0.2.2
+## Contributing
 
-- Icône commander (grille) + glyphes des hubs sur les tuiles
-- Catalogue aligné : Système 1.1.1, Réseau 1.3.1, Sécurité 1.3.1, Utilitaires 1.1.1, Dev 1.2.5
+Issues are welcome (bugs, ideas); pull requests are not accepted.
 
-## v0.2.1
+## License
 
-- Version de chaque hub sur la tuile (lecture `VERSION` du lanceur local)
-- Lancement des hubs installés en local (App WIP / `~/.local/bin`)
-- README + `LICENSE` (PolyForm NC)
-- Légal BE aligné sur le réseau réel (GitHub optionnel, pas « 100 % hors-ligne »)
+Linux Command is free software under the GNU General Public License, version 3 or later: GPL-3.0-or-later, see [LICENSE](LICENSE) (unofficial French summary: [LICENSE.fr.md](LICENSE.fr.md)). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); name and logo in [TRADEMARK.md](TRADEMARK.md); terms of use in [TERMS.md](TERMS.md).
 
-## v0.2.0
+Versions 0.2.7 and earlier were released under the PolyForm Noncommercial License 1.0.0 and stay under that license.
 
-- Première release plateforme : grille de hubs, catalogue, install copier-coller
-- **Pas d’asset Flatpak** sur ce tag — utiliser la [dernière release](https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest)
+Linux Command is provided as is, without warranty of any kind. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## Soutien (optionnel) / Support (optional)
-
-Si le boulot te plaît, un café — sinon profite.  
-If you like the work, a coffee — otherwise just enjoy it.
-
-[![Discord](https://img.shields.io/badge/Discord-Mr--Aurevo--X-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=050807)](https://discord.com/users/406891052516114442)
-
-Dons crypto : [liste complète sur le profil GitHub](https://github.com/Mr-Aurevo-X#user-content-support) (apps hub GTK : onglet **Soutien** / **Support** — copie locale).  
-Crypto donations: [full list on GitHub profile](https://github.com/Mr-Aurevo-X#user-content-support) (GTK hub apps: **Support** tab — copy addresses in-app).
-
----
-
-Copyright © 2026 Mr-Aurevo-X
+https://mr-aurevo-x.github.io
