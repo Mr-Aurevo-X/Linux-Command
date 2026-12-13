@@ -1,5 +1,7 @@
 # Audit Linux Command — 2026-12-13
 
+> **Prêt à tester.** Commits locaux uniquement depuis la consigne « pas de push sans accord ». Les commits antérieurs, la branche et la PR draft #1 étaient déjà poussés avant cette consigne.
+
 Branche `verif/linux-audit`, depuis `main` @ `06d3410` (v0.2.7).
 Machine : CachyOS, rustc 1.97.1, WebKitGTK 2.54, Flatpak + flatpak-builder.
 
@@ -8,7 +10,7 @@ Machine : CachyOS, rustc 1.97.1, WebKitGTK 2.54, Flatpak + flatpak-builder.
 | Point | Résultat |
 |---|---|
 | `cargo build --release -p linux-command` (README / `LANCER.sh`) | OK, 0 warning |
-| `make test` (cargo + pytest) | **échouait sur `main`** (2 tests pytest) → corrigé, 28 tests Rust + 13 pytest OK |
+| `make test` (cargo + pytest) | **échouait sur `main`** (2 tests pytest) → corrigé, 31 tests Rust + 18 pytest OK |
 | `cargo clippy --workspace --all-targets` | 2 avertissements de style (préexistants, non bloquants) |
 | Lancement natif (`target/release/linux-command`) | Fenêtre OK : titre `Linux Command 0.2.7`, « Linux uniquement », 5 hubs détectés **installés** avec leur version réelle (Flatpak) |
 | Écrans UI (IPC simulée dans un navigateur) | Grille, clic hub installé → `launch_app`, hub non installé → dialogue avec URL du dépôt → `open_release`, À propos (version, chemins, 4 textes légaux FR/EN), bascule FR/EN, toggle GitHub, bandeau « nouvelle version », bouton Discord, 11 adresses crypto copiables : tout OK |
@@ -31,13 +33,20 @@ Machine : CachyOS, rustc 1.97.1, WebKitGTK 2.54, Flatpak + flatpak-builder.
 8. **CSP** : `connect-src https://api.github.com` retiré, car le JS ne fait aucune requête externe (l'appel GitHub est fait par Rust).
 9. **Manifest Flatpak** : voir §3.
 10. **Catalogue** : versions des hubs alignées sur leurs dernières releases publiques (assets vérifiés).
-11. **Tests ajoutés** : cohérence de version (VERSION, Cargo.toml, Cargo.lock, tauri.conf, metainfo, catalogues, UI, liens README) ; loopback ; liste blanche `launch_app` ; `flatpak-spawn` des lanceurs natifs ; vérif. GitHub désactivée = aucune requête ; défaut opt-in. `make test` lance maintenant `cargo test --workspace` (les tests de `src-tauri` n'étaient jamais exécutés).
+11. **Réglages partagés ignorés dans le Flatpak** : dans le sandbox, `XDG_CONFIG_HOME` et `XDG_DATA_HOME` pointent vers `~/.var/app/org.mraurevox.LinuxCommand/…`. Le Flatpak ne lisait donc jamais `~/.config/Mr-Aurevo-X/user-settings.json` (partagé avec les hubs) ni `~/.local/share/linux-command`, alors que le manifest expose justement ces dossiers. Les vrais chemins du home sont maintenant utilisés dans le sandbox, avec tests.
+12. **Licence → GPL-3.0-or-later** (décision utilisateur, référence : LocalDock) :
+    - `LICENSE` (texte GPL-3.0 complet), `LICENSE.fr.md`, `NOTICE`, `PRIVACY.md`, `SECURITY.md`, `TERMS.md`, `THIRD_PARTY_NOTICES.md` (crates générés par `cargo tree`, cible Linux ; toutes les licences sont compatibles GPL), `TRADEMARK.md` ;
+    - en-têtes SPDX et copyright sur toutes les sources (rs, js, py, sh, css), `Cargo.toml`, `project_license` de la metainfo, ligne de copyright dans À propos, textes légaux de l'app (FR/EN) réécrits ;
+    - `LEGAL.md` (PolyForm) supprimé ; les releases jusqu'à 0.2.7 incluse restent sous PolyForm NC (mentionné dans NOTICE, TERMS, README) ;
+    - test `tests/test_license_consistency.py`.
+13. **README en anglais**, même structure que LocalDock ; l'historique des versions passe dans `CHANGELOG.md`.
+14. **Tests ajoutés** : cohérence de version (VERSION, Cargo.toml, Cargo.lock, tauri.conf, metainfo, catalogues, UI, liens README) ; loopback ; liste blanche `launch_app` ; `flatpak-spawn` des lanceurs natifs ; vérif. GitHub désactivée = aucune requête ; défaut opt-in. `make test` lance maintenant `cargo test --workspace` (les tests de `src-tauri` n'étaient jamais exécutés).
 
 ## 3. Manifest Flatpak (`packaging/flatpak/org.mraurevox.LinuxCommand.yml`)
 
 - app-id `org.mraurevox.LinuxCommand` : cohérent (desktop, metainfo, tauri.conf).
 - **Runtime** : GNOME 49 est **EOL depuis octobre 2026** (Flathub) → passage à **GNOME 51**, avec rust-stable **26.08** (`build-flatpak.sh`, surchargeable via `RUST_EXT_VER`).
-  - La release publiée v0.2.7 est encore construite sur GNOME 49 : la ligne « runtime GNOME 49 » du README ne doit changer qu'avec la prochaine release.
+  - La release publiée v0.2.7 est encore construite sur GNOME 49. Le nouveau README ne cite plus de version de runtime pour l'installation : il n'y a rien à changer à la prochaine release.
 - `cargo build --locked` : un `Cargo.lock` périmé fait maintenant échouer le build au lieu d'être réécrit en silence.
 - **Permissions retirées** :
   - `--socket=session-bus` (accès D-Bus total, qui rendait les `--talk-name` inutiles) ;
@@ -79,7 +88,12 @@ Machine : CachyOS, rustc 1.97.1, WebKitGTK 2.54, Flatpak + flatpak-builder.
 
 ## 7. Reste à faire / questions (non modifié)
 
-1. **Licence (question produit)** : `ui/crypto-wallets.js` et `tests/test_linux_only_copy.py` portent `SPDX: GPL-3.0-or-later` alors que le projet est sous PolyForm Noncommercial 1.0.0. GitHub affiche « Other » : normal, PolyForm n'est pas reconnu par GitHub.
+1. **Réglages du dépôt GitHub (non modifiés, à faire par l'utilisateur)** :
+   - topics `polyform-noncommercial` et `source-available` à remplacer (par exemple `gpl-3.0`, `open-source`) ;
+   - **signalement privé de vulnérabilités désactivé**, alors que `SECURITY.md` renvoie vers `security/advisories/new` : à activer (Settings → Security) ;
+   - secret scanning et Dependabot désactivés ;
+   - la détection de licence par GitHub passera de « Other » à GPL-3.0 une fois la branche mergée ;
+   - l'asset `LEGAL.md` de la release v0.2.7 reste PolyForm, ce qui est normal pour cette version.
 2. **Release non-Flatpak** (règle : Flatpak uniquement) : `src-tauri/tauri.conf.json` contient `bundle.targets: "all"`. Il est inactif (`active: false`), mais produirait deb, rpm et AppImage si on l'activait. Le seul autre chemin est `LANCER.sh`, en dev local (OK). Je ne l'ai pas modifié : à passer à `[]` ou à supprimer si vous le souhaitez. `bundle.icon` référence aussi `icons/icon.ico`, absent.
 3. **Code mort ou chemins personnels** :
    - `get_local_profiles` / `local_profile_commands` pointent vers `~/Documents/Dev Tree Linux/…` ;
@@ -87,6 +101,6 @@ Machine : CachyOS, rustc 1.97.1, WebKitGTK 2.54, Flatpak + flatpak-builder.
    - `open_loopback` n'est appelé par aucune UI.
    À supprimer ou à rendre configurables.
 4. `INSTALLER-RACCOURCI-FLATPAK.sh` copie le `.desktop` exporté dans `~/.local/share/applications`. Cette copie masque l'export Flatpak et reste après une désinstallation : raccourci orphelin.
-5. Les textes légaux ne disent pas que l'app interroge `flatpak list/info/run` sur l'hôte (via `flatpak-spawn --host`).
-6. README : passer « runtime GNOME 49 » à 51 à la prochaine release (§3).
+5. **Réglage déjà enregistré** : sur cette machine, `~/.config/Mr-Aurevo-X/user-settings.json` contient `"checkGithubUpdates": true`. Le choix enregistré est conservé, donc la vérif. reste active ici tant qu'elle n'est pas décochée. Avec le correctif n° 11, la version Flatpak lira aussi ce fichier.
+6. **Référence LocalDock** : son `TERMS.md` indique le droit belge, mais son `ui/legal/terms.*.md` indique le droit français. Linux Command garde le droit belge partout.
 7. Prochaine release : bump de version (le test de cohérence le vérifie), puis entrée metainfo et README.
