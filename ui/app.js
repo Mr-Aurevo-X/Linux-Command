@@ -6,7 +6,7 @@ const invoke = window.__TAURI__?.core?.invoke;
 
 const state = {
   snapshot: null,
-  version: "0.2.6",
+  version: "0.2.7",
   settings: { language: "fr", checkGithubUpdates: true },
   aboutPaths: [],
   releaseUrl: "https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest",
@@ -162,7 +162,7 @@ function renderKpis() {
   els.kpiAppsInstalled.textContent = String(installed);
   els.kpiCatalogVer.textContent = state.snapshot?.catalog_updated || "—";
   if (els.platformEdition) {
-    els.platformEdition.textContent = state.snapshot?.platform?.windows_pairing || "Linux uniquement";
+    els.platformEdition.textContent = t("linuxOnly");
   }
 }
 
