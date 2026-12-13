@@ -73,20 +73,6 @@
       "icon": "applications-engineering-symbolic",
       "visible_in_commander": true,
       "primary_app": "org.mraurevox.HubDev"
-    },
-    {
-      "id": "jeux",
-      "status": "planned",
-      "order": 6,
-      "label_fr": "Jeux",
-      "label_en": "Games",
-      "description_fr": "Game Lounge — privé, hors commander public.",
-      "description_en": "Game Lounge — private, outside public commander.",
-      "pc_command_mirror": null,
-      "linux_only": true,
-      "icon": "input-gaming-symbolic",
-      "visible_in_commander": false,
-      "primary_app": null
     }
   ],
   "apps": [
@@ -193,12 +179,6 @@
       "show_in_grid": false
     }
   ],
-  "games": {
-    "hub": "jeux",
-    "enabled": false,
-    "visible_in_commander": false,
-    "entries": []
-  },
   "excluded": [
     {
       "id": "crypto-tracker",
