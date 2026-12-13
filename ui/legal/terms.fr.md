@@ -1,37 +1,59 @@
-# Conditions générales d’utilisation — Linux Command
+# Conditions d’utilisation — Linux Command
 
-Éditeur : Mr-Aurevo-X  
-Produit : Linux Command  
-Copyright (c) 2026 Mr-Aurevo-X. Tous droits réservés.
+Éditeur : Mr-Aurevo-X · Produit : Linux Command
 
-Les présentes CGU s’appliquent à **Linux Command**. Le fichier anglais `LICENSE` (PolyForm Noncommercial 1.0.0) est la licence. Ce document ajoute les règles d’usage. Ce n’est pas une seconde licence.
+Ces conditions décrivent comment Linux Command est fourni. Elles ne restreignent pas les droits
+que donne la licence. (Traduction : en cas de doute, la version anglaise TERMS.md et le texte
+anglais de la licence font foi.)
 
 ## 1. Licence
 
-Usage **non commercial** gratuit selon `LICENSE`. Revente, encapsulage payant, SaaS payant ou sous-licence : interdits sans accord écrit séparé.
+Linux Command est un logiciel libre sous GNU General Public License, version 3 ou (à votre choix)
+toute version ultérieure (`GPL-3.0-or-later`, fichier `LICENSE`). Vous pouvez l’utiliser pour
+tout usage, l’étudier, le modifier et le partager, modifié ou non, aux conditions de cette
+licence. Rien dans ces conditions ne limite ces droits.
 
-Conserver les mentions de copyright. Ne pas retirer les textes À propos / légaux.
+Code source : <https://github.com/Mr-Aurevo-X/Linux-Command>.
+Versions officielles : les bundles Flatpak des Releases GitHub de ce dépôt. Les versions publiées
+jusqu’à la 0.2.7 incluse restent sous leur licence d’origine (PolyForm Noncommercial 1.0.0).
 
-## 2. Aucune installation silencieuse
+Les noms « Mr-Aurevo-X » et « Linux Command » et les icônes de l’app relèvent de `TRADEMARK.md`.
 
-Le logiciel est livré autonome. L’éditeur n’a **aucune obligation** de versions futures. Pas d’install automatique au démarrage : une notification peut afficher un lien GitHub. Le bouton **Installer**, si vous le cliquez, ouvre le dépôt GitHub du hub — action explicite.
+## 2. Aucune garantie
 
-## 3. « En l’état »
+Linux Command est fourni **en l’état, sans garantie** d’aucune sorte, dans la mesure permise par
+la loi (articles 15 et 16 de la GPL). Vous êtes responsable de la façon dont vous l’exécutez, le
+configurez et l’isolez, ainsi que des hubs que vous lancez avec. Mr-Aurevo-X n’est pas
+responsable des versions modifiées distribuées par d’autres.
 
-LE LOGICIEL EST FOURNI **EN L’ÉTAT**, SANS GARANTIE. Vous assumez les lancements locaux que vous déclenchez.
+## 3. Aucune mise à jour garantie
 
-## 4. Responsabilité
+Aucune obligation de publier de futures versions, correctifs ou adaptations. Linux Command n’a
+pas de mise à jour automatique : quand la vérification facultative (désactivée par défaut) trouve
+une version plus récente, elle propose seulement d’ouvrir la page de la release. Vous installez
+vous-même la nouvelle version.
 
-Linux Command lance des hubs et commandes **locales** sur cette machine Linux. Vous confirmez les actions destructives (ex. tuer un PID).
+## 4. Votre responsabilité
 
-## 5. Soutien facultatif
+Linux Command lance les hubs listés dans son catalogue, en tant qu’apps Flatpak ou via les
+lanceurs de `~/.local/bin`. **Installer** ouvre seulement le dépôt GitHub du hub : rien n’est
+téléchargé ni installé à votre place. La version Flatpak a besoin d’accéder au service Flatpak de
+l’hôte pour cela, ce qui lui permet d’exécuter des commandes sur votre machine ; le choix de
+l’installer reste le vôtre.
 
-Liens Discord, crypto (in-app) : **volontaires**. Un don n’achète ni support ni mises à jour.
+## 5. Dons
 
-## 6. Inner-source fermé
+Les dons sont **volontaires**. Ils ne sont **pas** un prix de licence et n’achètent ni support, ni
+mise à jour, ni aucun droit. Ils ne sont pas remboursables : une transaction crypto est
+irréversible. Vérifiez l’adresse **et** le réseau avant d’envoyer. Copiez les adresses depuis
+l’app ou la page officielle <https://github.com/Mr-Aurevo-X#user-content-support>, jamais depuis
+une capture d’écran.
 
-Ce dépôt est **privé**. S’il devient public, ce sera une **distribution en lecture seule**. Pas de PR, pas d’issues externes.
+## 6. Issues et contributions
+
+Les issues sont bienvenues (bugs, idées). Les pull requests ne sont pas acceptées. Failles de
+sécurité : voir `SECURITY.md` (signalement privé).
 
 ## 7. Droit applicable
 
-Droit belge. Litiges : tribunaux compétents en Belgique, sous réserve des règles d’ordre public.
+Droit belge, sous réserve des règles impératives de protection du consommateur de votre pays.

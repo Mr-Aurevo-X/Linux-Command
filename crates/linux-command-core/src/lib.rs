@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 pub mod catalog;
 pub mod flatpak;
 pub mod native;
@@ -8,5 +10,5 @@ pub use catalog::{
     PrimaryAppStatus,
 };
 pub use flatpak::{
-    flatpak_is_installed, install_flatpak_bundle, launch_flatpak_app, list_installed_apps,
+    flatpak_is_installed, launch_flatpak_app, list_installed_apps, running_in_flatpak,
 };

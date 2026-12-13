@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 use serde::{Deserialize, Serialize};
 use std::process::Command;
 
@@ -93,6 +95,10 @@ fn fetch_latest_json() -> Result<String, String> {
     let output = Command::new("curl")
         .args([
             "-fsSL",
+            "--connect-timeout",
+            "5",
+            "--max-time",
+            "10",
             "-H",
             "Accept: application/vnd.github+json",
             "-H",
@@ -149,7 +155,35 @@ fn parse_version_parts(raw: &str) -> Vec<u32> {
 
 #[cfg(test)]
 mod tests {
-    use super::{allowlisted_release_url, is_remote_newer, parse_latest_body, LatestCheck, PRODUCT_REPO};
+    use super::{
+        allowlisted_release_url, check_latest, is_remote_newer, parse_latest_body, LatestCheck,
+        PRODUCT_REPO,
+    };
+
+    #[test]
+    fn disabled_check_makes_no_request() {
+        // With the toggle off, check_latest returns before calling curl.
+        let check = check_latest("v0.2.7", false).expect("skipped");
+        assert!(check.skipped);
+        assert!(!check.newer);
+        assert_eq!(check.local, "0.2.7");
+        assert!(check.remote.is_empty());
+    }
+
+    #[test]
+    fn unreachable_or_missing_release_is_not_an_error() {
+        let check = parse_latest_body("", "0.2.7").expect("empty body");
+        assert!(!check.newer);
+        let check = parse_latest_body(r#"{"message":"Not Found"}"#, "0.2.7").expect("404");
+        assert!(!check.newer);
+    }
+
+    #[test]
+    fn foreign_html_url_falls_back_to_releases_page() {
+        let body = r#"{"tag_name":"v9.9.9","html_url":"https://evil.example/x"}"#;
+        let check = parse_latest_body(body, "0.2.7").expect("parse");
+        assert_eq!(check.html_url, super::RELEASES_PAGE);
+    }
 
     #[test]
     fn remote_semver_is_newer() {

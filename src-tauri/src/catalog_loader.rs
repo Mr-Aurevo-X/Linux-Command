@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 use linux_command_core::{load_catalog_from_json, Catalog, CatalogError};
 use std::fs;
 use std::path::PathBuf;
@@ -5,17 +7,14 @@ use std::path::PathBuf;
 const EMBEDDED_CATALOG: &str = include_str!("../../resources/catalog.json");
 
 pub fn catalog_override_path() -> Result<PathBuf, String> {
-    if let Some(data_home) = std::env::var_os("XDG_DATA_HOME") {
-        return Ok(PathBuf::from(data_home)
-            .join("linux-command")
-            .join("catalog.override.json"));
-    }
-    let home = std::env::var_os("HOME").ok_or_else(|| "$HOME is not set".to_string())?;
-    Ok(PathBuf::from(home)
-        .join(".local")
-        .join("share")
-        .join("linux-command")
-        .join("catalog.override.json"))
+    linux_command_core::native::user_base_dir(
+        std::env::var_os("XDG_DATA_HOME").map(PathBuf::from),
+        std::env::var_os("HOME").map(PathBuf::from),
+        linux_command_core::running_in_flatpak(),
+        &[".local", "share"],
+    )
+    .map(|dir| dir.join("linux-command").join("catalog.override.json"))
+    .ok_or_else(|| "$HOME is not set".to_string())
 }
 
 pub fn load_catalog() -> Result<Catalog, CatalogError> {

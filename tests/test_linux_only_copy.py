@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 from __future__ import annotations
 
 from pathlib import Path
@@ -44,6 +45,8 @@ def test_legal_is_linux_command_and_belgian() -> None:
     assert "Linux Command" in terms
     assert "LocalDock" not in terms
     assert "belge" in terms.lower() or "Belgique" in terms
-    assert "flatpak" in privacy.lower()
     assert "Installer" in privacy
-    assert "téléchargement automatique" not in privacy
+    # Since v0.2.3 "Installer" only opens the hub's GitHub repo: the privacy
+    # text must not claim that the app downloads or installs a .flatpak.
+    assert "télécharge un `.flatpak`" not in privacy
+    assert "flatpak install" not in privacy

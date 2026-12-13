@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 /** Shared crypto donation addresses (copy only). */
 window.CRYPTO_WALLETS = [
   { symbol: "BTC", name: "Bitcoin", address: "bc1ql2wj4spehf2zu40329lspr9a3thzuy9gyy4xm7" },

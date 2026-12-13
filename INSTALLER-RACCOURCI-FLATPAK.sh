@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 # Crée / met à jour le raccourci menu Linux Command (installation Flatpak).
 set -euo pipefail
 

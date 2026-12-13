@@ -1,13 +1,11 @@
-/**
- * Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- */
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 const invoke = window.__TAURI__?.core?.invoke;
 
 const state = {
   snapshot: null,
-  version: "0.2.6",
-  settings: { language: "fr", checkGithubUpdates: true },
+  version: "0.2.8",
+  settings: { language: "fr", checkGithubUpdates: false },
   aboutPaths: [],
   releaseUrl: "https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest",
   pendingInstall: null,
@@ -162,7 +160,7 @@ function renderKpis() {
   els.kpiAppsInstalled.textContent = String(installed);
   els.kpiCatalogVer.textContent = state.snapshot?.catalog_updated || "—";
   if (els.platformEdition) {
-    els.platformEdition.textContent = state.snapshot?.platform?.windows_pairing || "Linux uniquement";
+    els.platformEdition.textContent = t("linuxOnly");
   }
 }
 
@@ -307,6 +305,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   els.chkGithubUpdates?.addEventListener("change", async (ev) => {
     state.settings = await call("set_check_github_updates", { enabled: ev.target.checked });
+    if (els.aboutUpdateHint) {
+      els.aboutUpdateHint.textContent = state.settings.checkGithubUpdates ? t("aboutHintOn") : t("aboutHintOff");
+    }
+    if (state.settings.checkGithubUpdates) checkUpdates();
   });
   els.btnOpenRelease?.addEventListener("click", () => call("open_release", { url: state.releaseUrl }).catch(() => {}));
   els.btnUpdateLater?.addEventListener("click", () => { els.updateBanner.hidden = true; });

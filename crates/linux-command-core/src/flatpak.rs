@@ -1,8 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 use std::collections::HashMap;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-fn running_in_flatpak() -> bool {
+pub fn running_in_flatpak() -> bool {
     std::env::var_os("FLATPAK_ID").is_some() || Path::new("/.flatpak-info").is_file()
 }
 
@@ -76,18 +78,6 @@ pub fn launch_flatpak_app(app_id: &str) -> Result<(), String> {
         .spawn()
         .map_err(|err| err.to_string())?;
     Ok(())
-}
-
-pub fn install_flatpak_bundle(path: &str) -> Result<(), String> {
-    let status = flatpak_cmd()
-        .args(["install", "--user", "-y", path])
-        .status()
-        .map_err(|err| err.to_string())?;
-    if status.success() {
-        Ok(())
-    } else {
-        Err(format!("flatpak install failed with status {status}"))
-    }
 }
 
 #[cfg(test)]

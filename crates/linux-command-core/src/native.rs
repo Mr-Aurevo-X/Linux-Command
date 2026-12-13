@@ -1,6 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 const NATIVE_LAUNCHERS: &[(&str, &str)] = &[
     ("org.mraurevox.HubSysteme", "hub-systeme"),
@@ -16,6 +19,49 @@ pub fn native_bin_name(app_id: &str) -> Option<&'static str> {
         .iter()
         .find(|(id, _)| *id == app_id)
         .map(|(_, slug)| *slug)
+}
+
+/// Program and arguments that run a host launcher, via `flatpak-spawn --host`
+/// when Linux Command itself runs inside the Flatpak sandbox.
+pub(crate) fn host_program_and_args(in_sandbox: bool, path: &Path) -> (PathBuf, Vec<PathBuf>) {
+    if in_sandbox {
+        (
+            PathBuf::from("flatpak-spawn"),
+            vec![PathBuf::from("--host"), path.to_path_buf()],
+        )
+    } else {
+        (path.to_path_buf(), Vec::new())
+    }
+}
+
+pub fn host_command(path: &Path) -> Command {
+    let (program, args) = host_program_and_args(crate::flatpak::running_in_flatpak(), path);
+    let mut cmd = Command::new(program);
+    cmd.args(args);
+    cmd
+}
+
+/// Base directory for shared Mr-Aurevo-X files (`.config` or `.local/share`).
+///
+/// Inside the Flatpak sandbox `XDG_CONFIG_HOME` / `XDG_DATA_HOME` point to
+/// `~/.var/app/<id>/…`; the manifest exposes the real `~/.config/Mr-Aurevo-X`
+/// and `~/.local/share/linux-command`, so the real home paths are used there.
+pub fn user_base_dir(
+    xdg_value: Option<PathBuf>,
+    home: Option<PathBuf>,
+    in_sandbox: bool,
+    home_suffix: &[&str],
+) -> Option<PathBuf> {
+    if !in_sandbox {
+        if let Some(dir) = xdg_value.filter(|p| p.is_absolute()) {
+            return Some(dir);
+        }
+    }
+    let mut dir = home?;
+    for part in home_suffix {
+        dir.push(part);
+    }
+    Some(dir)
 }
 
 pub fn local_bin_dir(home: &Path) -> PathBuf {
@@ -129,6 +175,62 @@ pub fn local_profile_commands(home: &Path) -> Vec<(String, String)> {
 mod tests {
     use super::*;
     use std::fs;
+
+    #[test]
+    fn host_launcher_runs_directly_outside_sandbox() {
+        let path = Path::new("/home/u/.local/bin/hub-dev");
+        assert_eq!(
+            host_program_and_args(false, path),
+            (path.to_path_buf(), Vec::<PathBuf>::new())
+        );
+    }
+
+    #[test]
+    fn host_launcher_uses_flatpak_spawn_in_sandbox() {
+        let path = Path::new("/home/u/.local/bin/hub-dev");
+        assert_eq!(
+            host_program_and_args(true, path),
+            (
+                PathBuf::from("flatpak-spawn"),
+                vec![PathBuf::from("--host"), path.to_path_buf()]
+            )
+        );
+    }
+
+    #[test]
+    fn user_base_dir_uses_xdg_on_host() {
+        let dir = user_base_dir(
+            Some(PathBuf::from("/x/config")),
+            Some(PathBuf::from("/home/u")),
+            false,
+            &[".config"],
+        );
+        assert_eq!(dir, Some(PathBuf::from("/x/config")));
+    }
+
+    #[test]
+    fn user_base_dir_ignores_sandbox_xdg() {
+        let dir = user_base_dir(
+            Some(PathBuf::from("/home/u/.var/app/org.mraurevox.LinuxCommand/config")),
+            Some(PathBuf::from("/home/u")),
+            true,
+            &[".config"],
+        );
+        assert_eq!(dir, Some(PathBuf::from("/home/u/.config")));
+        let data = user_base_dir(None, Some(PathBuf::from("/home/u")), true, &[".local", "share"]);
+        assert_eq!(data, Some(PathBuf::from("/home/u/.local/share")));
+    }
+
+    #[test]
+    fn user_base_dir_ignores_relative_xdg() {
+        let dir = user_base_dir(
+            Some(PathBuf::from("rel")),
+            Some(PathBuf::from("/home/u")),
+            false,
+            &[".config"],
+        );
+        assert_eq!(dir, Some(PathBuf::from("/home/u/.config")));
+    }
 
     #[test]
     fn maps_known_hub_ids() {

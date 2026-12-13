@@ -4,7 +4,7 @@
     "id": "mr-aurevo-x-linux",
     "name": "Mr-Aurevo-X Linux Platform",
     "commander_app": "org.mraurevox.LinuxCommand",
-    "windows_pairing": "PC Command",
+    "windows_pairing": "Linux uniquement",
     "updated": "2026-08-23"
   },
   "hubs": [
@@ -73,20 +73,6 @@
       "icon": "applications-engineering-symbolic",
       "visible_in_commander": true,
       "primary_app": "org.mraurevox.HubDev"
-    },
-    {
-      "id": "jeux",
-      "status": "planned",
-      "order": 6,
-      "label_fr": "Jeux",
-      "label_en": "Games",
-      "description_fr": "Game Lounge — privé, hors commander public.",
-      "description_en": "Game Lounge — private, outside public commander.",
-      "pc_command_mirror": null,
-      "linux_only": true,
-      "icon": "input-gaming-symbolic",
-      "visible_in_commander": false,
-      "primary_app": null
     }
   ],
   "apps": [
@@ -98,8 +84,8 @@
       "lifecycle": "active",
       "description_fr": "Poste de commandement optionnel — lance les hubs, lien dépôt GitHub.",
       "description_en": "Optional command center — launch hubs, GitHub repo link.",
-      "version": "0.2.6",
-      "flatpak_url": "https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.6/org.mraurevox.LinuxCommand.flatpak",
+      "version": "0.2.8",
+      "flatpak_url": "https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.8/org.mraurevox.LinuxCommand.flatpak",
       "release_repo": "Mr-Aurevo-X/Linux-Command",
       "data_paths": [
         "~/.local/share/linux-command"
@@ -181,8 +167,8 @@
       "name": "Hub Dev",
       "role": "dev",
       "lifecycle": "active",
-      "description_fr": "Loopback intégré (ex-LocalDock), JSON, .env, snippets, diff.",
-      "description_en": "Integrated loopback (ex-LocalDock), JSON, .env, snippets, diff.",
+      "description_fr": "Loopback intégré, JSON, .env, snippets, diff.",
+      "description_en": "Integrated loopback, JSON, .env, snippets, diff.",
       "version": "1.2.8",
       "flatpak_url": "https://github.com/Mr-Aurevo-X/Hub-Dev-Linux/releases/download/v1.2.8/org.mraurevox.HubDev.flatpak",
       "release_repo": "Mr-Aurevo-X/Hub-Dev-Linux",
@@ -191,31 +177,8 @@
       ],
       "launch": "flatpak run org.mraurevox.HubDev",
       "show_in_grid": false
-    },
-    {
-      "id": "org.mraurevox.LocalDock",
-      "hub": "dev",
-      "name": "LocalDock",
-      "role": "dev",
-      "lifecycle": "deprecated",
-      "description_fr": "Deprecated — utiliser Hub Dev.",
-      "description_en": "Deprecated — use Hub Dev.",
-      "version": "0.1.0",
-      "flatpak_url": "https://github.com/Mr-Aurevo-X/LocalDock/releases/latest/download/org.mraurevox.LocalDock.flatpak",
-      "release_repo": "Mr-Aurevo-X/LocalDock",
-      "data_paths": [
-        "~/.var/app/org.mraurevox.LocalDock"
-      ],
-      "launch": "flatpak run org.mraurevox.LocalDock",
-      "show_in_grid": false
     }
   ],
-  "games": {
-    "hub": "jeux",
-    "enabled": false,
-    "visible_in_commander": false,
-    "entries": []
-  },
   "excluded": [
     {
       "id": "crypto-tracker",
