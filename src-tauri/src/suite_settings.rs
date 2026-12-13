@@ -40,11 +40,14 @@ pub fn settings_path() -> Result<PathBuf, String> {
 }
 
 pub fn settings_dir() -> Result<PathBuf, String> {
-    if let Some(home) = std::env::var_os("XDG_CONFIG_HOME") {
-        return Ok(PathBuf::from(home).join(SETTINGS_DIR));
-    }
-    let home = std::env::var_os("HOME").ok_or_else(|| "$HOME is not set".to_string())?;
-    Ok(PathBuf::from(home).join(".config").join(SETTINGS_DIR))
+    linux_command_core::native::user_base_dir(
+        std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from),
+        std::env::var_os("HOME").map(PathBuf::from),
+        linux_command_core::running_in_flatpak(),
+        &[".config"],
+    )
+    .map(|dir| dir.join(SETTINGS_DIR))
+    .ok_or_else(|| "$HOME is not set".to_string())
 }
 
 pub fn load() -> Result<SuiteSettings, String> {

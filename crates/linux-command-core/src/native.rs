@@ -39,6 +39,29 @@ pub fn host_command(path: &Path) -> Command {
     cmd
 }
 
+/// Base directory for shared Mr-Aurevo-X files (`.config` or `.local/share`).
+///
+/// Inside the Flatpak sandbox `XDG_CONFIG_HOME` / `XDG_DATA_HOME` point to
+/// `~/.var/app/<id>/…`; the manifest exposes the real `~/.config/Mr-Aurevo-X`
+/// and `~/.local/share/linux-command`, so the real home paths are used there.
+pub fn user_base_dir(
+    xdg_value: Option<PathBuf>,
+    home: Option<PathBuf>,
+    in_sandbox: bool,
+    home_suffix: &[&str],
+) -> Option<PathBuf> {
+    if !in_sandbox {
+        if let Some(dir) = xdg_value.filter(|p| p.is_absolute()) {
+            return Some(dir);
+        }
+    }
+    let mut dir = home?;
+    for part in home_suffix {
+        dir.push(part);
+    }
+    Some(dir)
+}
+
 pub fn local_bin_dir(home: &Path) -> PathBuf {
     home.join(".local").join("bin")
 }
@@ -170,6 +193,41 @@ mod tests {
                 vec![PathBuf::from("--host"), path.to_path_buf()]
             )
         );
+    }
+
+    #[test]
+    fn user_base_dir_uses_xdg_on_host() {
+        let dir = user_base_dir(
+            Some(PathBuf::from("/x/config")),
+            Some(PathBuf::from("/home/u")),
+            false,
+            &[".config"],
+        );
+        assert_eq!(dir, Some(PathBuf::from("/x/config")));
+    }
+
+    #[test]
+    fn user_base_dir_ignores_sandbox_xdg() {
+        let dir = user_base_dir(
+            Some(PathBuf::from("/home/u/.var/app/org.mraurevox.LinuxCommand/config")),
+            Some(PathBuf::from("/home/u")),
+            true,
+            &[".config"],
+        );
+        assert_eq!(dir, Some(PathBuf::from("/home/u/.config")));
+        let data = user_base_dir(None, Some(PathBuf::from("/home/u")), true, &[".local", "share"]);
+        assert_eq!(data, Some(PathBuf::from("/home/u/.local/share")));
+    }
+
+    #[test]
+    fn user_base_dir_ignores_relative_xdg() {
+        let dir = user_base_dir(
+            Some(PathBuf::from("rel")),
+            Some(PathBuf::from("/home/u")),
+            false,
+            &[".config"],
+        );
+        assert_eq!(dir, Some(PathBuf::from("/home/u/.config")));
     }
 
     #[test]
