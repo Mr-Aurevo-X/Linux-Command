@@ -3,14 +3,13 @@ mod github_latest;
 mod suite_settings;
 
 use linux_command_core::{
-    build_platform_snapshot, flatpak_is_installed, install_flatpak_bundle, launch_flatpak_app,
-    list_installed_apps, PlatformSnapshot,
+    build_platform_snapshot, flatpak_is_installed, launch_flatpak_app, list_installed_apps,
+    Catalog, PlatformSnapshot,
 };
 use linux_command_core::native::{
-    local_profile_commands, merge_native_installed, native_launcher_path,
+    host_command, local_profile_commands, merge_native_installed, native_launcher_path,
 };
 use serde::Serialize;
-use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
 
@@ -45,7 +44,8 @@ fn get_platform_snapshot() -> CommandResult<PlatformSnapshot> {
 }
 
 fn launch_native(path: &std::path::Path) -> CommandResult<()> {
-    Command::new(path)
+    // Inside the Flatpak sandbox a ~/.local/bin launcher must run on the host.
+    host_command(path)
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
@@ -54,8 +54,19 @@ fn launch_native(path: &std::path::Path) -> CommandResult<()> {
     Ok(())
 }
 
+/// Only app ids listed in the catalog may be launched from the UI.
+fn ensure_catalog_app(catalog: &Catalog, app_id: &str) -> CommandResult<()> {
+    if catalog.apps.iter().any(|app| app.id == app_id) {
+        Ok(())
+    } else {
+        Err(format!("app not in catalog: {app_id}"))
+    }
+}
+
 #[tauri::command]
 fn launch_app(app_id: String) -> CommandResult<()> {
+    let catalog = catalog_loader::load_catalog().map_err(|err| err.to_string())?;
+    ensure_catalog_app(&catalog, &app_id)?;
     if flatpak_is_installed(&app_id) {
         return launch_flatpak_app(&app_id);
     }
@@ -77,22 +88,6 @@ fn get_local_profiles() -> CommandResult<Vec<LocalProfile>> {
         .into_iter()
         .map(|(id, command)| LocalProfile { id, command })
         .collect())
-}
-
-#[tauri::command]
-fn install_app(flatpak_url: String) -> CommandResult<PlatformSnapshot> {
-    let url = validate_flatpak_url(&flatpak_url)?;
-    let tmp = std::env::temp_dir().join(format!(
-        "linux-command-{}.flatpak",
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_millis())
-            .unwrap_or(0)
-    ));
-    download_file(&url, &tmp)?;
-    install_flatpak_bundle(tmp.to_str().ok_or("temp path invalid")?)?;
-    let _ = fs::remove_file(&tmp);
-    platform_snapshot()
 }
 
 #[tauri::command]
@@ -176,14 +171,6 @@ fn get_about_local_paths() -> CommandResult<Vec<AboutPath>> {
     Ok(paths)
 }
 
-fn validate_flatpak_url(raw: &str) -> CommandResult<String> {
-    let url = raw.trim();
-    if !url.starts_with("https://github.com/Mr-Aurevo-X/") || !url.ends_with(".flatpak") {
-        return Err("flatpak url must be a Mr-Aurevo-X GitHub release bundle".into());
-    }
-    Ok(url.to_string())
-}
-
 fn validate_loopback_url(raw: &str) -> CommandResult<String> {
     let rest = if let Some(rest) = raw.strip_prefix("http://127.0.0.1:") {
         rest
@@ -205,19 +192,16 @@ fn validate_loopback_url(raw: &str) -> CommandResult<String> {
     if port == 0 {
         return Err("loopback URL port must be greater than zero".into());
     }
-    Ok(raw.to_string())
-}
-
-fn download_file(url: &str, dest: &PathBuf) -> CommandResult<()> {
-    let status = Command::new("curl")
-        .args(["-fsSL", "-o", dest.to_str().ok_or("dest path invalid")?, url])
-        .status()
-        .map_err(|err| err.to_string())?;
-    if status.success() {
-        Ok(())
-    } else {
-        Err(format!("download failed with status {status}"))
+    // After the port only a path, query or fragment may follow: anything
+    // else (e.g. "@evil.example") would change the host the browser opens.
+    let tail = &rest[port_end..];
+    if !(tail.is_empty() || tail.starts_with('/') || tail.starts_with('?') || tail.starts_with('#')) {
+        return Err("loopback URL must not change host after the port".into());
     }
+    if tail.chars().any(|c| c.is_whitespace() || c.is_control() || c == '\\') {
+        return Err("loopback URL contains invalid characters".into());
+    }
+    Ok(raw.to_string())
 }
 
 fn open_url(url: &str) -> CommandResult<()> {
@@ -239,7 +223,6 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             get_platform_snapshot,
             launch_app,
-            install_app,
             open_support,
             open_release,
             open_loopback,
@@ -253,4 +236,38 @@ fn main() {
         ])
         .run(tauri::generate_context!())
         .expect("run Linux Command Tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ensure_catalog_app, validate_loopback_url};
+    use linux_command_core::load_catalog_from_json;
+
+    #[test]
+    fn loopback_accepts_local_urls() {
+        assert!(validate_loopback_url("http://127.0.0.1:8080").is_ok());
+        assert!(validate_loopback_url("http://localhost:3000/").is_ok());
+        assert!(validate_loopback_url("http://localhost:3000/path?q=1#x").is_ok());
+    }
+
+    #[test]
+    fn loopback_rejects_host_switch_and_bad_ports() {
+        assert!(validate_loopback_url("http://localhost:80@evil.example/").is_err());
+        assert!(validate_loopback_url("http://127.0.0.1:80.evil.example").is_err());
+        assert!(validate_loopback_url("http://localhost:80:81").is_err());
+        assert!(validate_loopback_url("http://localhost:/").is_err());
+        assert!(validate_loopback_url("http://localhost:0").is_err());
+        assert!(validate_loopback_url("http://localhost:70000").is_err());
+        assert!(validate_loopback_url("https://example.com").is_err());
+        assert!(validate_loopback_url("http://localhost:80/ x").is_err());
+    }
+
+    #[test]
+    fn launch_only_allows_catalog_apps() {
+        let catalog = load_catalog_from_json(include_str!("../../resources/catalog.json"))
+            .expect("embedded catalog");
+        assert!(ensure_catalog_app(&catalog, "org.mraurevox.HubDev").is_ok());
+        assert!(ensure_catalog_app(&catalog, "org.mozilla.firefox").is_err());
+        assert!(ensure_catalog_app(&catalog, "--command=sh").is_err());
+    }
 }

@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 const NATIVE_LAUNCHERS: &[(&str, &str)] = &[
     ("org.mraurevox.HubSysteme", "hub-systeme"),
@@ -16,6 +17,26 @@ pub fn native_bin_name(app_id: &str) -> Option<&'static str> {
         .iter()
         .find(|(id, _)| *id == app_id)
         .map(|(_, slug)| *slug)
+}
+
+/// Program and arguments that run a host launcher, via `flatpak-spawn --host`
+/// when Linux Command itself runs inside the Flatpak sandbox.
+pub(crate) fn host_program_and_args(in_sandbox: bool, path: &Path) -> (PathBuf, Vec<PathBuf>) {
+    if in_sandbox {
+        (
+            PathBuf::from("flatpak-spawn"),
+            vec![PathBuf::from("--host"), path.to_path_buf()],
+        )
+    } else {
+        (path.to_path_buf(), Vec::new())
+    }
+}
+
+pub fn host_command(path: &Path) -> Command {
+    let (program, args) = host_program_and_args(crate::flatpak::running_in_flatpak(), path);
+    let mut cmd = Command::new(program);
+    cmd.args(args);
+    cmd
 }
 
 pub fn local_bin_dir(home: &Path) -> PathBuf {
@@ -129,6 +150,27 @@ pub fn local_profile_commands(home: &Path) -> Vec<(String, String)> {
 mod tests {
     use super::*;
     use std::fs;
+
+    #[test]
+    fn host_launcher_runs_directly_outside_sandbox() {
+        let path = Path::new("/home/u/.local/bin/hub-dev");
+        assert_eq!(
+            host_program_and_args(false, path),
+            (path.to_path_buf(), Vec::<PathBuf>::new())
+        );
+    }
+
+    #[test]
+    fn host_launcher_uses_flatpak_spawn_in_sandbox() {
+        let path = Path::new("/home/u/.local/bin/hub-dev");
+        assert_eq!(
+            host_program_and_args(true, path),
+            (
+                PathBuf::from("flatpak-spawn"),
+                vec![PathBuf::from("--host"), path.to_path_buf()]
+            )
+        );
+    }
 
     #[test]
     fn maps_known_hub_ids() {
