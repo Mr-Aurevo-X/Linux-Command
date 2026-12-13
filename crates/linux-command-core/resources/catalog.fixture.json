@@ -84,8 +84,8 @@
       "lifecycle": "active",
       "description_fr": "Poste de commandement optionnel — lance les hubs, lien dépôt GitHub.",
       "description_en": "Optional command center — launch hubs, GitHub repo link.",
-      "version": "0.2.8",
-      "flatpak_url": "https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.8/org.mraurevox.LinuxCommand.flatpak",
+      "version": "0.2.9",
+      "flatpak_url": "https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.9/org.mraurevox.LinuxCommand.flatpak",
       "release_repo": "Mr-Aurevo-X/Linux-Command",
       "data_paths": [
         "~/.local/share/linux-command"

@@ -5,4 +5,4 @@ members = ["crates/linux-command-core", "src-tauri"]
 [workspace.package]
 edition = "2021"
 license = "GPL-3.0-or-later"
-version = "0.2.8"
+version = "0.2.9"

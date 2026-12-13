@@ -8,7 +8,7 @@ An optional launcher for the Mr-Aurevo-X Linux apps: one window with every hub a
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20(Flatpak)-informational?style=flat-square)
 
-Current release: **0.2.8**. The hubs and apps are standalone: you do not need Linux Command to use them.
+Current release: **0.2.9**. The hubs and apps are standalone: you do not need Linux Command to use them.
 
 ## Features
 
@@ -27,7 +27,7 @@ Linux Command is released as a Flatpak bundle only. You need [Flatpak](https://f
 ```bash
 rm -f org.mraurevox.LinuxCommand.flatpak
 wget --no-continue -O org.mraurevox.LinuxCommand.flatpak \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.8/org.mraurevox.LinuxCommand.flatpak
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.9/org.mraurevox.LinuxCommand.flatpak
 flatpak install --user -y --reinstall ./org.mraurevox.LinuxCommand.flatpak
 flatpak run org.mraurevox.LinuxCommand
 ```
@@ -42,7 +42,7 @@ If the app does not appear in your menu, the release also ships `INSTALLER-RACCO
 
 ```bash
 wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.8/INSTALLER-RACCOURCI-FLATPAK.sh
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.9/INSTALLER-RACCOURCI-FLATPAK.sh
 bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 ```
 

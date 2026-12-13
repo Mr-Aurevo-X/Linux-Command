@@ -3,6 +3,11 @@
 Releases up to and including 0.2.7 are under PolyForm Noncommercial 1.0.0. Later
 versions are under GPL-3.0-or-later (see `LICENSE`).
 
+## 0.2.9 — 2026-12-13
+
+- Catalogue updated to the latest releases: Hub Sécurité 1.3.7, Dashboard 0.8.2,
+  Vault 1.2.1, Slagbin 1.2.1, CryptoView 0.5.1, GamingView 0.9.1, PluriView 2.2.1.
+
 ## 0.2.8 — 2026-12-13
 
 - License: GPL-3.0-or-later (same legal files as the other Mr-Aurevo-X apps).
