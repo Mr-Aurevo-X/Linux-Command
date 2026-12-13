@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construit org.mraurevox.LinuxCommand.flatpak (runtime GNOME 49).
+# Construit org.mraurevox.LinuxCommand.flatpak (runtime GNOME 51).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -68,6 +68,9 @@ if [[ -z "${RUNTIME_ID}" || -z "${RUNTIME_VER}" ]]; then
   exit 1
 fi
 
+# GNOME 51 is built on freedesktop-sdk 26.08.
+RUST_EXT_VER="${RUST_EXT_VER:-26.08}"
+
 mkdir -p "${OUT}"
 
 if command -v desktop-file-validate >/dev/null 2>&1; then
@@ -84,7 +87,7 @@ fi
 
 echo "==> Runtime ${RUNTIME_ID}//${RUNTIME_VER}…"
 flatpak install -y --user "flathub" "${RUNTIME_ID}//${RUNTIME_VER}" "org.gnome.Sdk//${RUNTIME_VER}" \
-  "org.freedesktop.Sdk.Extension.rust-stable//25.08"
+  "org.freedesktop.Sdk.Extension.rust-stable//${RUST_EXT_VER}"
 
 echo "==> flatpak-builder (Linux Command ${VERSION})…"
 run_builder --user --force-clean --disable-rofiles-fuse --repo="${REPO}" "${BUILD_DIR}" "${MANIFEST}"

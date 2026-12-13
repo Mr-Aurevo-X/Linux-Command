@@ -1,6 +1,6 @@
 app-id: org.mraurevox.LinuxCommand
 runtime: org.gnome.Platform
-runtime-version: "49"
+runtime-version: "51"
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
@@ -16,13 +16,12 @@ finish-args:
   - --env=WEBKIT_DISABLE_COMPOSITING_MODE=1
   - --unset-env=GTK_MODULES
   - --unset-env=GTK3_MODULES
-  - --filesystem=home
+  # Read-only: ~/.local/bin/hub-* launchers and the VERSION files they point to.
+  - --filesystem=home:ro
   - --filesystem=xdg-config/Mr-Aurevo-X:create
   - --filesystem=xdg-data/linux-command:create
+  # flatpak-spawn --host: list/info/run the hub Flatpaks and ~/.local/bin launchers.
   - --talk-name=org.freedesktop.Flatpak
-  - --talk-name=org.freedesktop.Notifications
-  - --talk-name=org.freedesktop.portal.Desktop
-  - --socket=session-bus
 modules:
   - name: linux-command
     buildsystem: simple
@@ -33,7 +32,7 @@ modules:
       env:
         CARGO_HOME: /run/build/linux-command/cargo
     build-commands:
-      - cargo build --release -p linux-command
+      - cargo build --release --locked -p linux-command
       - install -Dm755 target/release/linux-command ${FLATPAK_DEST}/bin/linux-command
       - install -Dm644 packaging/flatpak/org.mraurevox.LinuxCommand.desktop
         ${FLATPAK_DEST}/share/applications/org.mraurevox.LinuxCommand.desktop
