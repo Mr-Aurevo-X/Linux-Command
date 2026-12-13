@@ -18,7 +18,7 @@ Licence : [PolyForm Noncommercial 1.0.0](LICENSE). Usage non commercial.
 Mr-Aurevo-X **ne collecte aucune donnée personnelle**. Pas de compte, pas de télémétrie.
 
 - Stockage local : `~/.config/Mr-Aurevo-X/` · `~/.local/share/linux-command/`
-- **Vérif. GitHub Latest** (À propos, activée par défaut, désactivable) : lecture seule. GitHub peut voir IP / User-Agent selon **sa** politique.
+- **Vérif. GitHub Latest** (À propos, désactivée par défaut, à activer) : lecture seule. GitHub peut voir IP / User-Agent selon **sa** politique.
 - Installer ouvre le dépôt GitHub du hub (pas de téléchargement `.flatpak`).
 - Dons Discord / crypto (in-app) : sites de ces opérateurs, sur clic.
 
@@ -46,7 +46,7 @@ License: [PolyForm Noncommercial 1.0.0](LICENSE). Noncommercial use.
 Mr-Aurevo-X **collects no personal data**. No account, no telemetry.
 
 - Local storage: `~/.config/Mr-Aurevo-X/` · `~/.local/share/linux-command/`
-- **GitHub Latest check** (About, on by default, can be disabled): read-only. GitHub may see IP / User-Agent under **its** policy.
+- **GitHub Latest check** (About, off by default, opt-in): read-only. GitHub may see IP / User-Agent under **its** policy.
 - Install opens the hub’s GitHub repo (no `.flatpak` download).
 - Donate links (Discord / crypto (in-app)): those operators’ sites, on click.
 

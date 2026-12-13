@@ -93,6 +93,10 @@ fn fetch_latest_json() -> Result<String, String> {
     let output = Command::new("curl")
         .args([
             "-fsSL",
+            "--connect-timeout",
+            "5",
+            "--max-time",
+            "10",
             "-H",
             "Accept: application/vnd.github+json",
             "-H",

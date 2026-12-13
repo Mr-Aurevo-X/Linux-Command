@@ -20,8 +20,9 @@ fn default_language() -> String {
     "fr".into()
 }
 
+/// Opt-in: no network request at startup unless the user enables the check.
 fn default_check_github_updates() -> bool {
-    true
+    false
 }
 
 impl Default for SuiteSettings {
@@ -87,4 +88,28 @@ pub fn looks_like_clone_path(path: &Path) -> bool {
         || text.contains("Dev Tree Linux")
         || text.contains("target/debug")
         || text.contains("target/release")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SuiteSettings;
+
+    #[test]
+    fn github_check_is_off_by_default() {
+        assert!(!SuiteSettings::default().check_github_updates);
+    }
+
+    #[test]
+    fn missing_key_in_saved_settings_means_off() {
+        let settings: SuiteSettings = serde_json::from_str(r#"{"language":"en"}"#).expect("json");
+        assert!(!settings.check_github_updates);
+        assert_eq!(settings.language, "en");
+    }
+
+    #[test]
+    fn saved_choice_is_kept() {
+        let settings: SuiteSettings =
+            serde_json::from_str(r#"{"language":"fr","checkGithubUpdates":true}"#).expect("json");
+        assert!(settings.check_github_updates);
+    }
 }

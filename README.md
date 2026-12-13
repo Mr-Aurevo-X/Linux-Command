@@ -32,7 +32,7 @@ flatpak run org.mraurevox.LinuxCommand
 - Badge installé / non installé + **version réelle** de chaque hub (Flatpak ou `VERSION` local)
 - Clic : lance le hub (Flatpak ou lanceur `~/.local/bin/hub-*`)
 - Non installé : **URL du dépôt GitHub** (copier ou ouvrir) — pas de `flatpak install` distant
-- Vérif. GitHub Latest optionnelle (défaut on, désactivable dans À propos)
+- Vérif. GitHub Latest optionnelle (**désactivée par défaut**, à activer dans À propos)
 - Pas de mise à jour automatique silencieuse, pas de télémétrie, pas de compte
 
 ### Dev local
@@ -50,7 +50,7 @@ bash "../linux-platform/scripts/install-local-wip.sh" --with-commander
 ### Confidentialité
 
 Local-first. Données : `~/.config/Mr-Aurevo-X/` et `~/.local/share/linux-command/`.  
-Réseau : 1 appel GitHub Latest au démarrage si le toggle est on ; Installer ouvre le dépôt du hub ; dons / release sur clic. Droit belge · RGPD.
+Réseau : aucun appel au démarrage par défaut ; 1 appel GitHub Latest au démarrage seulement si vous activez la vérif. ; Installer ouvre le dépôt du hub ; dons / release sur clic. Droit belge · RGPD.
 
 Textes : [LEGAL.md](LEGAL.md) · `ui/legal/` · [LICENSE](LICENSE).
 
@@ -79,7 +79,7 @@ flatpak run org.mraurevox.LinuxCommand
 - Installed / not-installed badge + **real version** per hub (Flatpak or local `VERSION`)
 - Click launches the hub (Flatpak or `~/.local/bin/hub-*`)
 - Not installed: **GitHub repo URL** (copy or open) — no remote `flatpak install`
-- Optional GitHub Latest check (on by default, toggle in About)
+- Optional GitHub Latest check (**off by default**, enable it in About)
 - No silent auto-update, no telemetry, no account
 
 ### Local dev
@@ -97,7 +97,7 @@ bash "../linux-platform/scripts/install-local-wip.sh" --with-commander
 ### Privacy
 
 Local-first. Data: `~/.config/Mr-Aurevo-X/` and `~/.local/share/linux-command/`.  
-Network: one GitHub Latest call at startup if the toggle is on; Install opens the hub repo; donate / release on click. Belgian law · GDPR.
+Network: no call at startup by default; one GitHub Latest call at startup only if you enable the check; Install opens the hub repo; donate / release on click. Belgian law · GDPR.
 
 Texts: [LEGAL.md](LEGAL.md) · `ui/legal/` · [LICENSE](LICENSE).
 
@@ -142,7 +142,7 @@ Texts: [LEGAL.md](LEGAL.md) · `ui/legal/` · [LICENSE](LICENSE).
 ## v0.2.0
 
 - Première release plateforme : grille de hubs, catalogue, install copier-coller
-- **Pas d’asset Flatpak** sur ce tag — utiliser [v0.2.6](https://github.com/Mr-Aurevo-X/Linux-Command/releases/tag/v0.2.6)
+- **Pas d’asset Flatpak** sur ce tag — utiliser la [dernière release](https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest)
 
 ---
 

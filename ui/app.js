@@ -7,7 +7,7 @@ const invoke = window.__TAURI__?.core?.invoke;
 const state = {
   snapshot: null,
   version: "0.2.7",
-  settings: { language: "fr", checkGithubUpdates: true },
+  settings: { language: "fr", checkGithubUpdates: false },
   aboutPaths: [],
   releaseUrl: "https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest",
   pendingInstall: null,
@@ -307,6 +307,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   els.chkGithubUpdates?.addEventListener("change", async (ev) => {
     state.settings = await call("set_check_github_updates", { enabled: ev.target.checked });
+    if (els.aboutUpdateHint) {
+      els.aboutUpdateHint.textContent = state.settings.checkGithubUpdates ? t("aboutHintOn") : t("aboutHintOff");
+    }
+    if (state.settings.checkGithubUpdates) checkUpdates();
   });
   els.btnOpenRelease?.addEventListener("click", () => call("open_release", { url: state.releaseUrl }).catch(() => {}));
   els.btnUpdateLater?.addEventListener("click", () => { els.updateBanner.hidden = true; });

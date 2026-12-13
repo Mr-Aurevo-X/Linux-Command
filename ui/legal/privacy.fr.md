@@ -15,7 +15,7 @@ Linux Command n’ouvre pas de portail HTTP. Les hubs lancés restent des proces
 
 ## 3. Réseau
 
-- Vérif. optionnelle GitHub Latest (toggle dans À propos, **activée par défaut**) — un appel API au démarrage, lecture seule, pas d’install silencieuse.
+- Vérif. optionnelle GitHub Latest (toggle dans À propos, **désactivée par défaut**) — si vous l’activez : un appel API au démarrage, lecture seule, pas d’install silencieuse.
 - Bouton **Installer** : ouvre le dépôt GitHub du hub (`github.com/Mr-Aurevo-X/…`) — **action explicite**, pas de téléchargement automatique.
 - Boutons Discord / crypto (in-app) et « Ouvrir la release » : sites de ces opérateurs, sur clic.
 

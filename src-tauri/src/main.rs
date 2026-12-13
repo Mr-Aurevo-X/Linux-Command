@@ -38,7 +38,8 @@ fn platform_snapshot() -> CommandResult<PlatformSnapshot> {
     Ok(build_platform_snapshot(&catalog, &installed))
 }
 
-#[tauri::command]
+// async: `flatpak list` runs off the UI thread.
+#[tauri::command(async)]
 fn get_platform_snapshot() -> CommandResult<PlatformSnapshot> {
     platform_snapshot()
 }
@@ -63,7 +64,7 @@ fn ensure_catalog_app(catalog: &Catalog, app_id: &str) -> CommandResult<()> {
     }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn launch_app(app_id: String) -> CommandResult<()> {
     let catalog = catalog_loader::load_catalog().map_err(|err| err.to_string())?;
     ensure_catalog_app(&catalog, &app_id)?;
@@ -133,7 +134,8 @@ fn get_app_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
 }
 
-#[tauri::command]
+// async: runs on a worker thread, never blocks the UI (curl has a 10 s timeout).
+#[tauri::command(async)]
 fn check_github_latest() -> CommandResult<github_latest::LatestCheck> {
     let settings = suite_settings::load()?;
     github_latest::check_latest(env!("CARGO_PKG_VERSION"), settings.check_github_updates)

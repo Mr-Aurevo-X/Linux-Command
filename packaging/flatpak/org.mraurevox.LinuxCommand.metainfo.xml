@@ -14,6 +14,10 @@
       adresse du dépôt GitHub à copier, ou ouverture dans le navigateur.
       Aucune mise à jour automatique silencieuse.
     </p>
+    <p>
+      Aucun appel réseau au démarrage par défaut : la vérification de nouvelle version
+      sur GitHub est désactivée tant que vous ne l’activez pas dans « À propos ».
+    </p>
   </description>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-PolyForm-Noncommercial-1.0.0</project_license>
