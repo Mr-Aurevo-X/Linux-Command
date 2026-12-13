@@ -1,37 +1,56 @@
-# Terms of Use — Linux Command
+# Terms of use — Linux Command
 
-Publisher: Mr-Aurevo-X  
-Product: Linux Command  
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+Publisher: Mr-Aurevo-X · Product: Linux Command
 
-These terms apply to **Linux Command**. The English `LICENSE` (PolyForm Noncommercial 1.0.0) is the license grant. These terms add operational rules. They are not a second license.
+These terms describe how Linux Command is provided. They do not restrict the rights the license
+gives you.
 
 ## 1. License
 
-Use is free for **non-commercial** purposes under `LICENSE`. Commercial resale, paid wrapping, paid SaaS, or sublicensing requires a separate written agreement.
+Linux Command is free software under the GNU General Public License, version 3 or (at your
+option) any later version (`GPL-3.0-or-later`, file `LICENSE`). You may use it for any purpose,
+study and change it, and share it, changed or not, under the conditions of that license. Nothing
+in these terms limits those rights.
 
-You must keep copyright notices. You must not strip About / legal text.
+Source code: <https://github.com/Mr-Aurevo-X/Linux-Command>.
+Official builds: the Flatpak bundles in the GitHub Releases of that repository. Releases
+published up to and including version 0.2.7 remain under their original license (PolyForm
+Noncommercial 1.0.0).
 
-## 2. No silent installer
+The names "Mr-Aurevo-X" and "Linux Command" and the app icons are covered by `TRADEMARK.md`.
 
-The software is delivered as a standalone build. The publisher has **no obligation** to provide future versions. Nothing installs at startup: a notice may show a GitHub link. The **Install** button, if you click it, opens the hub’s GitHub repository — explicit action.
+## 2. No warranty
 
-## 3. As-is
+Linux Command is provided **as is, without warranty** of any kind, to the extent permitted by
+applicable law (sections 15 and 16 of the GPL). You are responsible for how you run, configure
+and isolate it, and for the hubs you start with it. Mr-Aurevo-X is not responsible for modified
+versions distributed by others.
 
-THE SOFTWARE IS PROVIDED **AS IS**, WITHOUT WARRANTY OF ANY KIND. You assume the risk of the local launches you trigger.
+## 3. No updates guaranteed
 
-## 4. User responsibility
+There is no obligation to publish future versions, fixes or compatibility updates. Linux Command
+has no automatic updater: when the optional version check (off by default) finds a newer
+release, it only offers to open the release page. You install a newer build yourself.
 
-Linux Command starts **local** Linux hubs and commands on this machine. You confirm destructive actions (for example killing a PID).
+## 4. Your responsibility
 
-## 5. Optional support
+Linux Command starts the hubs listed in its catalog, as Flatpak apps or through the launchers in
+`~/.local/bin`. **Install** only opens the hub's GitHub repository: nothing is downloaded or
+installed for you. The Flatpak build needs access to the host's Flatpak service to do this, which
+means it can run commands on your machine; the choice to install it remains yours.
 
-Discord and in-app crypto addresses are **voluntary**. Donations do not buy support or updates.
+## 5. Donations
 
-## 6. Closed inner-source
+Donations are **voluntary**. They are **not** a license fee and do not buy support, updates or
+any right. They cannot be refunded: crypto transactions are irreversible. Check the address
+**and** the network before you send anything. Copy addresses from the app or the official page
+<https://github.com/Mr-Aurevo-X#user-content-support>, never from a screenshot.
 
-This repository is **private**. If it is opened later, it will be a **read-only distribution**. Pull requests and external issues are not accepted.
+## 6. Issues and contributions
+
+Issues are welcome (bugs, ideas). Pull requests are not accepted. Security problems: see
+`SECURITY.md` (private reporting).
 
 ## 7. Governing law
 
-Belgian law. Disputes: competent courts in Belgium, subject to mandatory consumer rules.
+Belgian law, subject to the mandatory consumer protection rules of your country.

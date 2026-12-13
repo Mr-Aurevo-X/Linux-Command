@@ -1,17 +1,17 @@
-# Mentions légales — Linux Command
+Mentions légales — Linux Command
+Produit : Linux Command
+Éditeur : Mr-Aurevo-X
+Copyright (C) 2026 Mr-Aurevo-X
 
-Produit : Linux Command  
-Éditeur : Mr-Aurevo-X  
-Copyright © 2026 Mr-Aurevo-X. Tous droits réservés.
+Licence : GNU General Public License v3.0 ou ultérieure (GPL-3.0-or-later). Linux Command est un logiciel libre : vous pouvez l’utiliser, l’étudier, le modifier et le partager selon cette licence.
+Code source : https://github.com/Mr-Aurevo-X/Linux-Command
+Releases (bundles Flatpak) hébergées sur GitHub (Microsoft).
 
-« Linux Command » désigne cette application. « Mr-Aurevo-X » désigne l’éditeur.
+Fourni en l’état, sans garantie, dans la mesure permise par la loi (articles 15 et 16 de la GPL).
+Pas de mise à jour automatique, aucun engagement de versions futures. Installer ouvre seulement le dépôt GitHub du hub.
 
-Le détail (CGU, confidentialité, licences) est dans À propos.
+Noms et icônes : « Mr-Aurevo-X » et « Linux Command » ne sont pas couverts par la GPL — voir TRADEMARK.md.
 
-Contact / dépôt : https://github.com/Mr-Aurevo-X/Linux-Command
-
-Logiciel fourni pour un usage non commercial (`LICENSE`), sans installation silencieuse. Un clic Installer ouvre le dépôt GitHub du hub.
-
-Soutien facultatif : Discord, crypto (in-app).
+Soutien facultatif : Discord (ouvre le navigateur) · dons crypto (adresse copiée localement). Les dons sont volontaires, ne sont pas un prix de licence et ne sont pas remboursables.
 
 Droit belge.

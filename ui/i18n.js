@@ -1,7 +1,5 @@
-/**
- * Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- */
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 const DICT = {
   fr: {
     langSwitchAria: "Langue",
@@ -64,7 +62,7 @@ const DICT = {
     aboutLegalPrivacy: "Confidentialité",
     aboutLegalMentions: "Mentions",
     aboutLegalNotices: "Notices",
-    aboutCopyright: "Copyright © 2026 Mr-Aurevo-X — tous droits réservés",
+    aboutCopyright: "Copyright © 2026 Mr-Aurevo-X — licence GPL-3.0-or-later",
     aboutClose: "Fermer",
     aboutVersion: "Version {ver}",
     aboutPathApp: "Install (dossier de l’exe)",
@@ -141,7 +139,7 @@ const DICT = {
     aboutLegalPrivacy: "Privacy",
     aboutLegalMentions: "Legal notice",
     aboutLegalNotices: "Notices",
-    aboutCopyright: "Copyright © 2026 Mr-Aurevo-X — all rights reserved",
+    aboutCopyright: "Copyright © 2026 Mr-Aurevo-X — licensed GPL-3.0-or-later",
     aboutClose: "Close",
     aboutVersion: "Version {ver}",
     aboutPathApp: "Install (exe folder)",

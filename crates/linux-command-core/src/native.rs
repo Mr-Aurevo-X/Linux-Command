@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};

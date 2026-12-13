@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 """The GitHub Latest check is opt-in: off in the UI until the user enables it."""
 from __future__ import annotations
 

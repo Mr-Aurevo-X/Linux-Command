@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 use linux_command_core::{load_catalog_from_json, Catalog, CatalogError};
 use std::fs;
 use std::path::PathBuf;

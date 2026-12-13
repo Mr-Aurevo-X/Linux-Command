@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 """Every place that states the app version must agree with VERSION."""
 from __future__ import annotations
 
