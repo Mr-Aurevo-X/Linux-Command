@@ -4,7 +4,7 @@ const invoke = window.__TAURI__?.core?.invoke;
 
 const state = {
   snapshot: null,
-  version: "0.2.7",
+  version: "0.2.8",
   settings: { language: "fr", checkGithubUpdates: false },
   aboutPaths: [],
   releaseUrl: "https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest",

@@ -3,7 +3,7 @@
 Releases up to and including 0.2.7 are under PolyForm Noncommercial 1.0.0. Later
 versions are under GPL-3.0-or-later (see `LICENSE`).
 
-## Unreleased
+## 0.2.8 — 2026-12-13
 
 - License: GPL-3.0-or-later (same legal files as the other Mr-Aurevo-X apps).
 - GitHub version check is opt-in: off by default, no network request at startup.
@@ -12,6 +12,10 @@ versions are under GPL-3.0-or-later (see `LICENSE`).
   hub launchers start on the host.
 - Security: stricter launch and URL checks; unused remote-install command removed.
 - README in English.
+- Catalogue: the grid now lists Dashboard, the 8 suite apps (Forge, Relay, Vault,
+  Slagbin, Runspill, Patchroll, Primer, Diskloom), CryptoView, GamingView, PluriView
+  and Crypto Tracker, each pointing at its own repo release; hub versions updated.
+- Removed the private Game Lounge placeholder.
 
 ## 0.2.7
 

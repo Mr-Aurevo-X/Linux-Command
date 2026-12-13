@@ -5,9 +5,11 @@
   <summary>Poste de commandement optionnel pour la plateforme Mr-Aurevo-X Linux</summary>
   <description>
     <p>
-      Linux Command affiche une grille de hubs modulaires (Système, Réseau, Sécurité,
-      Utilitaires, Dev) avec le statut d’install et la version de chaque hub.
-      Chaque hub est une app indépendante (Flatpak ou install locale) — le commander est optionnel.
+      Linux Command affiche une grille des hubs (Système, Réseau, Sécurité, Utilitaires, Dev)
+      et des apps Mr-Aurevo-X Linux (Dashboard, Forge, Relay, Vault, Slagbin, Runspill,
+      Patchroll, Primer, Diskloom, CryptoView, GamingView, PluriView, Crypto Tracker)
+      avec le statut d’install et la version de chacune.
+      Chaque app est indépendante (Flatpak ou install locale) — le commander est optionnel.
     </p>
     <p>
       Clic sur un hub installé : lancement (Flatpak ou ~/.local/bin). Non installé :
@@ -32,6 +34,7 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.8" date="2026-12-13"/>
     <release version="0.2.7" date="2026-09-20"/>
     <release version="0.2.6" date="2026-08-23"/>
     <release version="0.2.5" date="2026-08-23"/>

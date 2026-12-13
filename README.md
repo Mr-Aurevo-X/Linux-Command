@@ -2,17 +2,17 @@
 
 > **Work in progress.** Linux Command works, but expect rough edges. Please report problems in the [issues](https://github.com/Mr-Aurevo-X/Linux-Command/issues).
 
-An optional launcher for the Mr-Aurevo-X Linux hubs: one window with every hub, whether it is installed, its real version, and one click to start it.
+An optional launcher for the Mr-Aurevo-X Linux apps: one window with every hub and app, whether it is installed, its real version, and one click to start it.
 
 [![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Linux-Command?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20(Flatpak)-informational?style=flat-square)
 
-Current release: **0.2.7**. The hubs are standalone apps: you do not need Linux Command to use them.
+Current release: **0.2.8**. The hubs and apps are standalone: you do not need Linux Command to use them.
 
 ## Features
 
-- **Hub grid**: System, Network, Security, Utilities and Dev, with a short description of each.
+- **App grid**: the System, Network, Security, Utilities and Dev hubs, Dashboard, the suite apps (Forge, Relay, Vault, Slagbin, Runspill, Patchroll, Primer, Diskloom), CryptoView, GamingView, PluriView and Crypto Tracker, with a short description of each.
 - **Installed or not**: each tile shows whether the hub is installed and its **real version** (from Flatpak, or from the `VERSION` file of a local install).
 - **One click to start**: an installed hub starts as a Flatpak app, or through its launcher in `~/.local/bin/hub-*`.
 - **Not installed**: the tile shows the hub's GitHub repository, to copy or open in your browser. Linux Command never downloads or installs anything for you.
@@ -27,7 +27,7 @@ Linux Command is released as a Flatpak bundle only. You need [Flatpak](https://f
 ```bash
 rm -f org.mraurevox.LinuxCommand.flatpak
 wget --no-continue -O org.mraurevox.LinuxCommand.flatpak \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/org.mraurevox.LinuxCommand.flatpak
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.8/org.mraurevox.LinuxCommand.flatpak
 flatpak install --user -y --reinstall ./org.mraurevox.LinuxCommand.flatpak
 flatpak run org.mraurevox.LinuxCommand
 ```
@@ -42,7 +42,7 @@ If the app does not appear in your menu, the release also ships `INSTALLER-RACCO
 
 ```bash
 wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.7/INSTALLER-RACCOURCI-FLATPAK.sh
+  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.8/INSTALLER-RACCOURCI-FLATPAK.sh
 bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 ```
 
