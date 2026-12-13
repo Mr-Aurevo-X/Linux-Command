@@ -76,7 +76,10 @@ Machine : CachyOS, rustc 1.97.1, WebKitGTK 2.54, Flatpak + flatpak-builder.
   - les lanceurs `~/.local/bin/hub-*` sont visibles ;
   - `flatpak-spawn --host flatpak list` voit les 5 hubs ;
   - le bus de session est filtré.
-- **GNOME 51 (`make flatpak`)** : runtime et SDK 51 en cours de téléchargement au moment de la PR (~480 Ko/s). Résultat ajouté plus bas quand il sera connu.
+- **GNOME 51 (`make flatpak`)** : build OK. Bundles `dist/org.mraurevox.LinuxCommand{,-0.2.7}.flatpak` (1,8 Mo). Lancé depuis le dossier de build, l'app tourne 15 s sans erreur.
+  - Installé en local pour test, par-dessus la version publique (runtime `org.gnome.Platform/x86_64/51`), avec le raccourci `~/Bureau/org.mraurevox.LinuxCommand-test.desktop`.
+  - Les vérifications avec `flatpak run` sont bloquées par un problème de la machine, pas de l'app : le montage du portail de documents `/run/user/1000/doc` est absent, si bien qu'aucune app Flatpak ne démarre (Hub Dev non plus).
+  - Pendant un temps, plusieurs sessions installaient GNOME 51 en parallèle, ce qui écroulait le débit : ne lancer qu'une installation du runtime à la fois.
 - Flatpak v0.2.7 installé (release publique) : runtime GNOME 49, origine locale `linuxcommand-origin`.
 
 ## 6. Cohérence
