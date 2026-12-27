@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "resources" / "catalog.json").read_text(encoding="utf-8"))
 APPS = {a["id"]: a for a in CATALOG["apps"]}
 GRID = [h for h in CATALOG["hubs"] if h.get("visible_in_commander", True) and h["id"] != "commander"]
-URL = re.compile(r"^https://github\.com/Mr-Aurevo-X/([A-Za-z0-9_-]+)/releases/download/([^/]+)/([^/]+\.flatpak)$")
+URL = re.compile(r"^https://github\.com/(Mr-Aurevo-X|MrAurevo)/([A-Za-z0-9_-]+)/releases/download/([^/]+)/([^/]+\.flatpak)$")
 
 
 def test_grid_entries_resolve_to_an_app_with_icon():
@@ -26,10 +26,10 @@ def test_release_urls_use_the_app_own_repo():
     for app in APPS.values():
         match = URL.match(app["flatpak_url"])
         assert match, app["flatpak_url"]
-        assert app["release_repo"] == f"Mr-Aurevo-X/{match.group(1)}"
-        assert app["version"] in match.group(2)
+        assert app["release_repo"] == f"{match.group(1)}/{match.group(2)}"
+        assert app["version"] in match.group(3)
         assert "-Linux-Releases" not in app["flatpak_url"]
-        if match.group(1) == "linux-flatpak-releases":
+        if match.group(2) == "linux-flatpak-releases":
             # Only exception: Crypto Tracker, whose code repo is private.
             assert app["id"] == "org.mraurevox.CryptoTracker"
 

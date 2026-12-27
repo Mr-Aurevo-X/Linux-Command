@@ -106,7 +106,8 @@ fn open_support(kind: String) -> CommandResult<()> {
 #[tauri::command]
 fn open_release(url: Option<String>) -> CommandResult<()> {
     let raw = url.unwrap_or_else(|| github_latest::RELEASES_PAGE.to_string());
-    let url = github_latest::allowlisted_release_url(&raw)?;
+    let catalog = catalog_loader::load_catalog().map_err(|err| err.to_string())?;
+    let url = github_latest::allowlisted_release_url(&raw, &catalog)?;
     open_url(&url)
 }
 

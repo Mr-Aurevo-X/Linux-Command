@@ -1,0 +1,52 @@
+# Copyright (C) 2026 Mr-Aurevo-X
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Linux Command CI (Ubuntu 24.04): Rust tests of the whole workspace, Python
+# consistency tests, .desktop and metainfo validation, shell script syntax. It
+# builds no Flatpak (that is done locally with packaging/build-flatpak.sh) and
+# publishes nothing.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A new commit cancels the run still in progress on the same branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Read-only token: no job here writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # curl: the version check calls it, and a test runs it against a loopback server.
+      - name: System packages (WebKitGTK 4.1, Python tests, validation)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev \
+            build-essential pkg-config curl python3 python3-pytest \
+            desktop-file-utils appstream
+      - name: Python tests
+        run: /usr/bin/python3 -m pytest -q -rs -p no:cacheprovider tests
+      - name: Desktop entry and metainfo
+        run: |
+          desktop-file-validate packaging/flatpak/*.desktop
+          appstreamcli validate --no-net packaging/flatpak/*.metainfo.xml
+      - name: Shell script syntax
+        run: |
+          git ls-files -z '*.sh' | xargs -0 -n1 bash -n
+      # The runner image ships Rust stable.
+      - name: Rust tests
+        run: cargo test --locked --workspace

@@ -185,21 +185,40 @@ pub fn install_command(flatpak_url: &str) -> String {
     format!("flatpak install --user -y {flatpak_url}")
 }
 
+/// The repositories move from the first owner to the second; both are valid.
+const REPO_OWNERS: [&str; 2] = ["Mr-Aurevo-X", "MrAurevo"];
+
+fn is_own_repo(owner: &str, name: &str) -> bool {
+    REPO_OWNERS.iter().any(|own| own.eq_ignore_ascii_case(owner))
+        && !name.is_empty()
+        && name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
+}
+
+/// Repository name of an `owner/name` pair, if the owner is one of ours.
+pub fn repo_name(release_repo: &str) -> Option<&str> {
+    let (owner, name) = release_repo.trim().split_once('/')?;
+    is_own_repo(owner, name).then_some(name)
+}
+
 pub fn repo_site_url(release_repo: Option<&str>) -> Option<String> {
     let repo = release_repo?.trim();
-    let mut parts = repo.split('/');
-    let owner = parts.next()?;
-    let name = parts.next()?;
-    if parts.next().is_some() || owner != "Mr-Aurevo-X" || name.is_empty() {
+    repo_name(repo)?;
+    Some(format!("https://github.com/{repo}"))
+}
+
+/// Repository name of a GitHub link to the page or the releases of one of our repositories.
+pub fn own_github_repo(url: &str) -> Option<&str> {
+    let path = url.strip_prefix("https://github.com/")?;
+    let safe = |c: char| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.' | '+' | '/');
+    if path.contains("..") || !path.chars().all(safe) {
         return None;
     }
-    if !name
-        .chars()
-        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
-    {
-        return None;
-    }
-    Some(format!("https://github.com/{owner}/{name}"))
+    let mut parts = path.split('/');
+    let (owner, name) = (parts.next()?, parts.next()?);
+    let page_ok = matches!(parts.next(), None | Some("releases"));
+    (page_ok && is_own_repo(owner, name)).then_some(name)
 }
 
 fn resolve_primary_app(
@@ -328,6 +347,13 @@ mod tests {
             repo_site_url(Some("Mr-Aurevo-X/Hub-Systeme-Linux")).as_deref(),
             Some("https://github.com/Mr-Aurevo-X/Hub-Systeme-Linux")
         );
+        assert_eq!(
+            repo_site_url(Some("MrAurevo/Hub-Systeme-Linux")).as_deref(),
+            Some("https://github.com/MrAurevo/Hub-Systeme-Linux")
+        );
+        assert_eq!(repo_site_url(Some("mr-aurevo/Hub-Systeme-Linux")), None);
+        assert_eq!(repo_site_url(Some("mraurevox/Hub-Systeme-Linux")), None);
+        assert_eq!(repo_site_url(Some("evil/MrAurevo/Hub-Systeme-Linux")), None);
         assert_eq!(repo_site_url(Some("evil/repo")), None);
         assert_eq!(repo_site_url(Some("Mr-Aurevo-X/foo/bar")), None);
         assert_eq!(repo_site_url(Some("")), None);
