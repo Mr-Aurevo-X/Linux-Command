@@ -2,11 +2,11 @@
 <component type="desktop-application">
   <id>org.mraurevox.LinuxCommand</id>
   <name>Linux Command</name>
-  <summary>Poste de commandement optionnel pour la plateforme Mr-Aurevo-X Linux</summary>
+  <summary>Poste de commandement optionnel pour la plateforme Mr-Aurevo Linux</summary>
   <description>
     <p>
       Linux Command affiche une grille des hubs (Système, Réseau, Sécurité, Utilitaires, Dev)
-      et des apps Mr-Aurevo-X Linux (Dashboard, Forge, Relay, Vault, Slagbin, Runspill,
+      et des apps Mr-Aurevo Linux (Dashboard, Forge, Relay, Vault, Slagbin, Runspill,
       Patchroll, Primer, Diskloom, CryptoView, GamingView, PluriView, Crypto Tracker)
       avec le statut d’install et la version de chacune.
       Chaque app est indépendante (Flatpak ou install locale) — le commander est optionnel.
@@ -24,7 +24,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <developer id="org.mraurevox">
-    <name>Mr-Aurevo-X</name>
+    <name>Mr-Aurevo</name>
   </developer>
   <url type="homepage">https://github.com/Mr-Aurevo-X/Linux-Command</url>
   <launchable type="desktop-id">org.mraurevox.LinuxCommand.desktop</launchable>

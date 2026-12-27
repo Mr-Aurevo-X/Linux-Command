@@ -58,3 +58,11 @@ def test_readme_version_and_install_links() -> None:
     assert f"**{VERSION}**" in text
     links = re.findall(r"releases/download/v([\d.]+)/", text)
     assert links and set(links) == {VERSION}
+
+
+def test_title_bar_is_name_then_live_version() -> None:
+    html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")
+    assert "<title>Linux Command</title>" in html
+    assert not re.search(r"Linux Command \d", html)
+    assert "Mr-Aurevo-X Linux Platform" not in html
+    assert "`Linux Command ${state.version}`" in (ROOT / "ui" / "app.js").read_text(encoding="utf-8")

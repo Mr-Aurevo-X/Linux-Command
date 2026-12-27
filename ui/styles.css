@@ -167,7 +167,6 @@ body.frameless:not(.pcd-embed) .shell {
   margin-bottom: 1rem;
 }
 
-.eyebrow,
 .label {
   color: var(--accent);
   font-size: 0.78rem;

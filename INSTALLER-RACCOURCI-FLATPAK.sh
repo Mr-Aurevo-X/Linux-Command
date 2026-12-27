@@ -19,8 +19,8 @@ else
 Type=Application
 Version=1.0
 Name=Linux Command
-Comment=Poste de commandement Mr-Aurevo-X — hubs locaux ou Flatpak
-Comment[en]=Mr-Aurevo-X command center — local or Flatpak hubs
+Comment=Poste de commandement Mr-Aurevo — hubs locaux ou Flatpak
+Comment[en]=Mr-Aurevo command center — local or Flatpak hubs
 Exec=flatpak run ${APP_ID}
 Icon=${APP_ID}
 Terminal=false
