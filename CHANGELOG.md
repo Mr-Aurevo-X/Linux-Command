@@ -3,6 +3,17 @@
 Releases up to and including 0.2.7 are under PolyForm Noncommercial 1.0.0. Later
 versions are under GPL-3.0-or-later (see `LICENSE`).
 
+## 0.2.10 — 2026-12-27
+
+- Catalogue updated to the latest releases: Hub Réseau 1.3.8, Hub Sécurité 1.3.8,
+  Hub Système 1.1.7, Hub Utilitaires 1.1.8, Hub Dev 1.2.11, Dashboard 0.8.4,
+  Diskloom, Forge, Patchroll, Primer, Relay and Runspill 1.2.1, Slagbin and Vault 1.2.2,
+  CryptoView 0.5.2, GamingView 0.9.2, PluriView 2.2.2, Crypto Tracker 2.31.1.
+- Links from both owners, `Mr-Aurevo-X` and `MrAurevo`, are accepted, and only repositories
+  of the catalogue can be opened.
+- The title bar shows the app name and its version. The author is displayed as Mr-Aurevo.
+- Dependencies updated for 5 security advisories (`cookie`, `serde_json`, `url`).
+
 ## 0.2.9 — 2026-12-13
 
 - Catalogue updated to the latest releases: Hub Sécurité 1.3.7, Dashboard 0.8.2,
