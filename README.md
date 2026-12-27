@@ -1,10 +1,10 @@
 # Linux Command
 
-> **Work in progress.** Linux Command works, but expect rough edges. Please report problems in the [issues](https://github.com/Mr-Aurevo-X/Linux-Command/issues).
+> **Work in progress.** Linux Command works, but expect rough edges. Please report problems in the [issues](https://github.com/MrAurevo/Linux-Command/issues).
 
 An optional launcher for the Mr-Aurevo-X Linux apps: one window with every hub and app, whether it is installed, its real version, and one click to start it.
 
-[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Linux-Command?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/MrAurevo/Linux-Command?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/Linux-Command/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20(Flatpak)-informational?style=flat-square)
 
@@ -31,12 +31,12 @@ Linux Command is released as a Flatpak bundle only. You need [Flatpak](https://f
 ```bash
 rm -f org.mraurevox.LinuxCommand.flatpak
 wget --no-continue -O org.mraurevox.LinuxCommand.flatpak \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.10/org.mraurevox.LinuxCommand.flatpak
+  https://github.com/MrAurevo/Linux-Command/releases/download/v0.2.10/org.mraurevox.LinuxCommand.flatpak
 flatpak install --user -y --reinstall ./org.mraurevox.LinuxCommand.flatpak
 flatpak run org.mraurevox.LinuxCommand
 ```
 
-Check the download against the SHA-256 that GitHub shows next to each asset on the [release page](https://github.com/Mr-Aurevo-X/Linux-Command/releases/latest):
+Check the download against the SHA-256 that GitHub shows next to each asset on the [release page](https://github.com/MrAurevo/Linux-Command/releases/latest):
 
 ```bash
 sha256sum org.mraurevox.LinuxCommand.flatpak
@@ -46,7 +46,7 @@ If the app does not appear in your menu, the release also ships `INSTALLER-RACCO
 
 ```bash
 wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Linux-Command/releases/download/v0.2.10/INSTALLER-RACCOURCI-FLATPAK.sh
+  https://github.com/MrAurevo/Linux-Command/releases/download/v0.2.10/INSTALLER-RACCOURCI-FLATPAK.sh
 bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 ```
 
@@ -79,7 +79,7 @@ make flatpak     # -> dist/org.mraurevox.LinuxCommand-<version>.flatpak
 
 ## Support the project
 
-If Linux Command saves you time, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
+If Linux Command saves you time, you can support the author: https://mraurevo.com/#support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
 
 ## Security
 
@@ -99,4 +99,4 @@ Linux Command is provided as is, without warranty of any kind. Changes: [CHANGEL
 
 ---
 
-https://mr-aurevo-x.github.io
+https://mraurevo.com
