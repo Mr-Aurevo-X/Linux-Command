@@ -10,6 +10,10 @@ An optional launcher for the Mr-Aurevo-X Linux apps: one window with every hub a
 
 Current release: **0.2.9**. The hubs and apps are standalone: you do not need Linux Command to use them.
 
+![Linux Command: main window](docs/screenshots/linux-command.png)
+
+*Main window. Example screenshot: the app catalog with everything installed, no personal data.*
+
 ## Features
 
 - **App grid**: the System, Network, Security, Utilities and Dev hubs, Dashboard, the suite apps (Forge, Relay, Vault, Slagbin, Runspill, Patchroll, Primer, Diskloom), CryptoView, GamingView, PluriView and Crypto Tracker, with a short description of each.
